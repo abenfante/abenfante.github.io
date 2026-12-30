@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Antonio Benfante</title>
+<meta name="description" content="Portfolio di Antonio Benfante, XR Engineer e creative technologist a Torino: una città in 3D per una sala di proiezione a 220°, animazione, giochi, motion graphics e custodie stampate in 3D.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Antonio Benfante">
+<meta property="og:description" content="XR Engineer e creative technologist, Torino">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antoniobenfante.com/it/">
+<meta property="og:image" content="https://antoniobenfante.com/media/hero.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://antoniobenfante.com/it/">
+<link rel="alternate" hreflang="en" href="https://antoniobenfante.com/">
+<link rel="alternate" hreflang="it" href="https://antoniobenfante.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://antoniobenfante.com/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="room">
+  <div class="wrap top">
+    <div>
+      <h1>Antonio Benfante</h1>
+      <p class="role">XR Engineer e creative technologist, Torino</p>
+    </div>
+    <ul class="contact">
+      <li><a href="mailto:abenfante97@gmail.com">abenfante97@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/antonio-benfante">LinkedIn</a></li>
+      <li><a href="../" hreflang="en" lang="en">English version</a></li>
+    </ul>
+  </div>
+  <div class="screen">
+    <video id="hero" src="../media/hero.mp4" poster="../media/hero.jpg" muted loop playsinline preload="metadata" aria-label="Torino in 3D: migliaia di edifici colorati in base all’uso, su uno schermo panoramico curvo"></video>
+    <button id="toggle" type="button" data-play="Riproduci" data-pause="Pausa">Riproduci</button>
+  </div>
+  <div class="wrap under"><p>Ogni edificio in questa vista nasce da dati reali. L’ho realizzata per una sala con uno schermo di proiezione a 220°.</p></div>
+</header>
+
+<main class="wrap">
+  <section id="turin">
+    <h2>Torino in 3D, in una sala di proiezione a 220°</h2>
+    <ul class="key"><li class="code">Unity, C#, shader</li><li class="art">Interaction design</li></ul>
+    <div class="lead even" style="margin-top:1.5rem">
+      <div>
+        <p class="part" style="margin-top:0"><strong>Il mio ruolo:</strong> ho sviluppato tutto il software e misurato la sala. I computer e l’impianto di proiezione del laboratorio c’erano già.</p>
+        <p>La mia tesi magistrale è un prototipo che permette ai decisori locali di esplorare insieme i dati degli edifici, su una mappa di Torino e dintorni. Funziona nel Decision Theatre dell’Energy Center del Politecnico di Torino.</p>
+        <p>Il personale del laboratorio e i miei relatori l’hanno trovato molto più fluido e curato nell’aspetto rispetto alle visualizzazioni precedenti del laboratorio.</p>
+      </div>
+      <figure class="media"><img src="../media/room.webp" width="1280" height="949" alt="La sala di proiezione: uno schermo curvo circonda una scrivania e mostra la città in 3D, con i proiettori sul soffitto"><figcaption>L’applicazione in funzione nel Decision Theatre.</figcaption></figure>
+    </div>
+    <figure class="wide"><video class="pano" src="../media/building-data.mp4" poster="../media/building-data.jpg" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Puntando un edificio compaiono i suoi dati. Il blu indica il residenziale, il verde la produzione e il rosso i servizi.</figcaption></figure>
+    <div class="cols">
+      <div>
+        <h3>Adattarsi a uno schermo curvo</h3>
+        <p>L’immagine piana di una sola telecamera non si adatta a un cilindro di 220°. Ho usato tre telecamere virtuali che insieme coprono 270°, poi le ho unite e deformate con uno shader che ho adattato a questo schermo.</p>
+        <p>Ho tolto la possibilità di guardare in alto e in basso, perché su uno schermo panoramico poteva dare fastidio.</p>
+      </div>
+      <div>
+        <h3>Disegnare una città intera</h3>
+        <p>La mappa contiene oltre 300.000 edifici e 24 milioni di poligoni, con fino a 100.000 edifici (stima) sullo schermo nello stesso momento. Per farla funzionare in tempo reale su un computer di fascia alta ho unito le mesh, usato un solo materiale condiviso e caricato le zone in base alla distanza. La memoria usata in pre-elaborazione è scesa da 30 GB a meno di 3 GB.</p>
+      </div>
+      <figure><video src="../media/wireframe.mp4" poster="../media/wireframe.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>La città divisa in zone, in wireframe.</figcaption></figure>
+      <figure><video src="../media/distance.mp4" poster="../media/distance.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Gli edifici si caricano quando il punto di vista si avvicina.</figcaption></figure>
+    </div>
+    <p class="credit" style="margin-top:1.75rem">Tesi magistrale, Politecnico di Torino, 2024, con l’Energy Security Transition Lab. Relatori: Andrea Bottino, Ettore Francesco Bompard e Francesco Strada.</p>
+  </section>
+
+  <section id="animation">
+    <h2>“much-bad-financial-advice”, un corto animato in 3D</h2>
+    <ul class="key"><li class="art">Blender: simulazione, shader, modellazione, animazione</li></ul>
+    <div class="lead" style="margin-top:1.5rem">
+      <div>
+        <p class="part" style="margin-top:0"><strong>Il mio ruolo:</strong> le simulazioni delle monete e dell’oro fuso, lo shader del grafico di borsa, diversi modelli, gran parte dell’animazione, il suono e il montaggio finale.</p>
+        <p>Un’animazione di 20 secondi sull’entusiasmo per le criptovalute, realizzata all’università con Gianluca Panza.</p>
+        <p>Ho modellato la moneta, il bobbista, il cane dorato e i ballerini con la bara, e ho fatto il rigging della mano viola. Le luci sull’arco “To the moon” sono realizzate con i geometry nodes.</p>
+      </div>
+      <div class="media">
+        <figure><video src="../media/animation.mp4" poster="../media/animation.jpg" width="1280" height="720" controls playsinline preload="none"></video><figcaption>Con audio. Anche <a href="https://youtu.be/QlxJbs9n0_0">su YouTube</a>.</figcaption></figure>
+        <div class="models"><img src="../media/coffin_dancers.webp" width="640" height="480" alt="Modello 3D di quattro ballerini in abito nero che portano una bara di legno"><img src="../media/bobsledder.webp" width="640" height="480" alt="Modello 3D di un bobbista con tuta gialla e casco a forma di anguria"></div>
+      </div>
+    </div>
+    <p class="credit" style="margin-top:1.25rem">Politecnico di Torino, 2020/2021, con Gianluca Panza.</p>
+  </section>
+
+  <section id="wind">
+    <h2>Wind of Change, un gioco sulla sostenibilità per bambini</h2>
+    <ul class="key"><li class="code">Unity, C#</li><li class="art">Modellazione, animazione, effetti</li></ul>
+    <div class="lead" style="margin-top:1.5rem">
+      <div>
+        <p class="part" style="margin-top:0"><strong>Il mio ruolo:</strong> la storia, il gabbiano che si controlla nel gioco, il suo volo e la sua camminata, la raccolta e lo smaltimento dei rifiuti, gli effetti del vento e le animazioni della bussola 3D e della mappa.</p>
+        <p>La parte più difficile è stata far lavorare insieme fisica e animazione, con comandi fluidi e facili per un bambino. Ho anche guidato i compagni di team non tecnici nella costruzione della mappa.</p>
+        <p><a href="https://abenfante.itch.io/wind-of-change">Scaricalo per Windows su itch.io</a></p>
+      </div>
+      <figure class="media"><video src="../media/wind.mp4" poster="../media/wind.jpg" width="1280" height="720" controls muted playsinline preload="none"></video><figcaption>45 secondi di gioco, senza audio.</figcaption></figure>
+    </div>
+    <p class="credit" style="margin-top:1.25rem">Progetto di gruppo per il corso di realtà virtuale del Politecnico di Torino, 2021. I crediti completi sono sulla pagina itch.io.</p>
+  </section>
+
+  <section id="window">
+    <h2>Lo schermo di un portatile che si comporta come una finestra</h2>
+    <ul class="key"><li class="code">Unity, C#, computer vision</li></ul>
+    <div class="lead" style="margin-top:1.5rem">
+      <div>
+        <p class="part" style="margin-top:0"><strong>Il mio ruolo:</strong> gran parte del codice Unity, inclusi la geometria della telecamera, la calibrazione e la schermata delle impostazioni.</p>
+        <p>Una webcam segue la testa di chi guarda e la vista si sposta di conseguenza, così lo schermo piatto sembra un’apertura su una scena 3D.</p>
+        <p>Dalla posizione e dalla dimensione del volto nell’immagine della webcam, il mio codice calcola dove si trova la testa nello spazio 3D. La telecamera virtuale si sposta in quel punto e adatta il lens shift e la lunghezza focale, così i bordi della scena restano fissi allo schermo come la cornice di una finestra.</p>
+      </div>
+      <figure class="media"><video src="../media/window.mp4" poster="../media/window.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Un portatile con una webcam in cima. Quando la telecamera si muove, la stanza sullo schermo cambia prospettiva, come se continuasse dietro il display"></video><figcaption>Nove secondi, senza audio. Anche <a href="https://www.youtube.com/watch?v=1QS7nWThBNY">su YouTube</a>.</figcaption></figure>
+    </div>
+    <p class="credit" style="margin-top:1.25rem">Progetto per il corso di elaborazione delle immagini e computer vision del Politecnico di Torino, dal 2022 al 2024, con Chiara Sanfilippo, che ha scritto il rilevamento del volto in Python con OpenCV.</p>
+  </section>
+
+  <section id="objects">
+    <h2>Custodie per dispositivi indossabili per la salute</h2>
+    <ul class="key"><li class="make">Modellazione e stampa 3D</li></ul>
+    <div class="cols objects" style="margin-top:1.5rem">
+      <div>
+        <figure><img src="../media/ecg-exploded.webp" width="900" height="600" loading="lazy" alt="Vista esplosa della custodia del bracciale: guscio superiore, circuito, batteria, guarnizione in gomma e guscio inferiore"></figure>
+        <p><strong>Bracciale ECG, 2020.</strong> Ho modellato la custodia attorno all’elettronica durante il tirocinio a Neuronica, un laboratorio del Politecnico di Torino.</p>
+      </div>
+      <div>
+        <figure><img src="../media/brace.webp" width="900" height="600" loading="lazy" alt="Custodia in due parti a forma di soletta, con il coperchio sollevato"></figure>
+        <p><strong>Tutore smart per il piede, 2023.</strong> Ho progettato la custodia stampata in 3D che contiene l’elettronica di una soletta con sensori. Lavoro freelance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <h2>Motion graphics</h2>
+    <ul class="key"><li class="art">Blender</li></ul>
+    <figure class="wide"><video src="../media/reel.mp4" poster="../media/reel.jpg" width="960" height="540" controls muted loop playsinline preload="none"></video><figcaption>Loop personali, una proposta di logo per la band The Moqui Marbles e la grafica per un podcast studentesco.</figcaption></figure>
+    <h3 style="margin-top:2.75rem">Progetti di gruppo più piccoli</h3>
+    <ul class="lines" style="margin-top:.9rem">
+      <li><b>Domopot, 2022.</b> Un vaso connesso per piante, realizzato in un team di studenti. Ho scritto gran parte del firmware, per ESP8266 e Arduino.</li>
+      <li><b>SoapOpera, 2025.</b> Un gioco di bolle realizzato in un fine settimana alla Global Game Jam. Ho creato le zone di vento, il materiale delle bolle, il fuoco e l’interfaccia.</li>
+    </ul>
+  </section>
+
+  <section id="work">
+    <div class="cols">
+      <div>
+        <h2>Esperienza professionale</h2>
+        <p>Da febbraio 2024 lavoro come XR engineer in TXT e-tech, in consulenza per Leonardo, su software VR per la formazione sulle procedure di manutenzione e di volo degli aeromobili.</p>
+        <p>Ho iniziato da una procedura di addestramento XR, a metà progetto. Ho corretto funzionalità insieme al loro autore e integrato un gilet aptico, una pedana per camminare in VR, un pad vibrante per il visore e i Vive tracker.</p>
+        <p>Ho poi sviluppato nuove funzionalità per il framework di formazione ed eliminato colli di bottiglia nelle prestazioni e nell’usabilità. Ho ottimizzato il bridge in C# che collega i computer della simulazione fisica a quelli del frontend, portandolo da 180 a oltre 400 variabili mentre l’applicazione desktop manteneva 50 fotogrammi al secondo.</p>
+        <p>In seguito ho realizzato il frontend e l’interfaccia VR di una demo. Ho definito l’architettura di un sottosistema e scritto la maggior parte del suo codice, all’interno di un sistema progettato da altri. La demo ha avuto un buon riscontro dai piloti collaudatori.</p>
+        <p>Non posso mostrare immagini di questo lavoro.</p>
+      </div>
+      <div>
+        <h2>Su di me</h2>
+        <p>Ho una laurea magistrale in Ingegneria del Cinema e dei Mezzi di Comunicazione e una triennale in Ingegneria Elettronica e delle Comunicazioni, entrambe al Politecnico di Torino.</p>
+        <p>Faccio parte del consiglio direttivo di FabLab Western Sicily. Ho insegnato elettronica, stampa 3D, modellazione 3D e VR in classi fino a 50 studenti delle superiori.</p>
+        <p>Parlo italiano e inglese.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p>Scrivimi a <a href="mailto:abenfante97@gmail.com">abenfante97@gmail.com</a> o su <a href="https://www.linkedin.com/in/antonio-benfante">LinkedIn</a>.</p></div></footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

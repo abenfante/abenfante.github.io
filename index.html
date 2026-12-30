@@ -12,67 +12,11 @@
 <meta property="og:image" content="https://antoniobenfante.com/media/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<style>
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-:root{--room:#0d1c21;--haze:#e9f0f3;--ink:#13262d;--soft:#47606a;--line:#c4d3d9;--blue:#125fa8;--b:#2f86d6;--r:#d9665f;--g:#7fb83a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--haze);color:var(--ink);font:400 1.0625rem/1.6 Archivo,"Helvetica Neue",Arial,sans-serif}
-img,video{display:block;max-width:100%;height:auto}
-a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-h1,h2,h3{font-stretch:125%;font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
-p{margin:0 0 1em;max-width:66ch}
-.wrap{width:min(100% - 2.5rem,74rem);margin-inline:auto}
-
-.room{background:var(--room);color:#eaf4f7}
-.room a{color:#9fd0f7}
-.top{padding:clamp(1.75rem,4vw,3rem) 0 clamp(1rem,2.5vw,1.75rem);display:flex;flex-wrap:wrap;gap:1.25rem 3rem;justify-content:space-between;align-items:end}
-h1{font-size:clamp(1.9rem,5.2vw,3.9rem);letter-spacing:-.02em}
-.role{margin:.5rem 0 0;font-size:clamp(1.05rem,1.6vw,1.3rem);color:#bfd6de}
-.contact{list-style:none;margin:0;padding:0;line-height:1.9}
-.screen{position:relative}
-.screen video{width:100%;height:clamp(210px,25vw,620px);object-fit:cover;object-position:62% 50%}
-.screen button{position:absolute;right:max(1rem,calc(50% - 37rem));bottom:0;font:inherit;font-size:.9rem;color:#eaf4f7;background:var(--room);border:1px solid #58717a;border-radius:4px;padding:.45rem .8rem;min-height:44px;cursor:pointer}
-.screen button:hover{border-color:#eaf4f7}
-.under{padding:.9rem 0 1.6rem;color:#bfd6de;font-size:.95rem}
-.under p{margin:0;max-width:60ch;padding-right:1rem}
-
-.key{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;list-style:none;padding:0;margin:0;font-size:.95rem;color:var(--soft)}
-.key li{display:flex;align-items:center;gap:.5rem}
-.key li::before{content:"";width:1.7rem;height:.7rem;border-radius:3px;background:var(--c)}
-.code{--c:var(--b)}.art{--c:var(--r)}.make{--c:var(--g)}
-main section{padding:clamp(2.75rem,6vw,5rem) 0;border-top:1px solid var(--line)}
-main section:first-child{border:0}
-h2{font-size:clamp(1.45rem,3vw,2.3rem);letter-spacing:-.01em;margin-bottom:.7rem}
-h3{font-size:1.08rem;margin-bottom:.4rem}
-.part{font-size:1.15rem;line-height:1.5;margin:1.25rem 0 1.25rem}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,3.5rem);align-items:start}
-.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:1.75rem clamp(1.5rem,4vw,3.5rem);align-items:start}
-.even{grid-template-columns:repeat(2,minmax(0,1fr))}
-.even img{aspect-ratio:16/9;object-fit:cover;object-position:50% 35%}
-.lead>*,.cols>*{min-width:0}
-figure{margin:0}
-figure video,figure img{width:100%;border-radius:4px;background:var(--room)}
-figcaption{font-size:.92rem;line-height:1.45;color:var(--soft);padding-top:.55rem;max-width:62ch}
-.wide{margin:2.25rem 0}
-.credit{color:var(--soft);font-size:.95rem}
-.models{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
-.objects img{background:#fff;aspect-ratio:3/2;object-fit:contain}
-.objects figure+p{margin-top:.9rem}
-.lines{list-style:none;padding:0;margin:2.25rem 0 0}
-.lines li{padding:.9rem 0;border-top:1px solid var(--line);max-width:none}
-.lines b{font-weight:600}
-footer{background:var(--room);color:#eaf4f7;padding:2.5rem 0 3rem}
-footer a{color:#9fd0f7}
-footer p{margin:0}
-@media (min-width:1200px){.even p{font-size:1.2rem}.even .part{font-size:1.36rem}}
-@media (max-width:950px){.even{grid-template-columns:minmax(0,1fr)}.even .media{order:-1}}
-@media (max-width:800px){.lead,.cols{grid-template-columns:minmax(0,1fr)}.lead .media{order:-1}.screen video{height:230px}.pano{height:210px;object-fit:cover;object-position:35% 50%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="canonical" href="https://antoniobenfante.com/">
+<link rel="alternate" hreflang="en" href="https://antoniobenfante.com/">
+<link rel="alternate" hreflang="it" href="https://antoniobenfante.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://antoniobenfante.com/">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="room">
@@ -84,11 +28,12 @@ footer p{margin:0}
     <ul class="contact">
       <li><a href="mailto:abenfante97@gmail.com">abenfante97@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/antonio-benfante">LinkedIn</a></li>
+      <li><a href="it/" hreflang="it" lang="it">Versione italiana</a></li>
     </ul>
   </div>
   <div class="screen">
     <video id="hero" src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="metadata" aria-label="Turin in 3D: thousands of buildings coloured by use, seen across a curved panoramic screen"></video>
-    <button id="toggle" type="button">Play</button>
+    <button id="toggle" type="button" data-play="Play" data-pause="Pause">Play</button>
   </div>
   <div class="wrap under"><p>Every building in this view comes from real data. I built it for a room with a 220° projection screen.</p></div>
 </header>
@@ -215,12 +160,6 @@ footer p{margin:0}
 
 <footer><div class="wrap"><p>Write to me at <a href="mailto:abenfante97@gmail.com">abenfante97@gmail.com</a> or on <a href="https://www.linkedin.com/in/antonio-benfante">LinkedIn</a>.</p></div></footer>
 
-<script>
-const v=document.getElementById('hero'),b=document.getElementById('toggle');
-const sync=()=>{b.textContent=v.paused?'Play':'Pause'};
-v.addEventListener('play',sync);v.addEventListener('pause',sync);
-b.addEventListener('click',()=>v.paused?v.play():v.pause());
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});
-</script>
+<script src="script.js"></script>
 </body>
 </html>
