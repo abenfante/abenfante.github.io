@@ -18,6 +18,11 @@ p{margin:0 0 1em;max-width:66ch}
 h1{font-size:clamp(1.9rem,5.2vw,3.9rem);letter-spacing:-.02em}
 .role{margin:.5rem 0 0;font-size:clamp(1.05rem,1.6vw,1.3rem);color:#bfd6de}
 .contact{list-style:none;margin:0;padding:0;line-height:1.9}
+.note{background:#1a3038}
+.note .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.note a{padding:.6rem 0}
+.note button{font:inherit;font-size:.9rem;color:#bfd6de;background:none;border:0;padding:.45rem 0 .45rem 1rem;min-height:44px;cursor:pointer}
+.note button:hover{color:#eaf4f7;text-decoration:underline}
 .screen{position:relative}
 .screen video{width:100%;height:clamp(210px,25vw,620px);object-fit:cover;object-position:62% 50%}
 .screen button{position:absolute;right:max(1rem,calc(50% - 37rem));bottom:0;font:inherit;font-size:.9rem;color:#eaf4f7;background:var(--room);border:1px solid #58717a;border-radius:4px;padding:.45rem .8rem;min-height:44px;cursor:pointer}
