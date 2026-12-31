@@ -2,7 +2,20 @@ const v=document.getElementById('hero'),b=document.getElementById('toggle');
 const sync=()=>{b.textContent=v.paused?b.dataset.play:b.dataset.pause};
 v.addEventListener('play',sync);v.addEventListener('pause',sync);
 b.addEventListener('click',()=>v.paused?v.play():v.pause());
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});
+// Phones get a cropped opening video, which shows the same part of the picture and weighs less than half.
+v.src=v.dataset.src+(matchMedia('(max-width:600px)').matches?'-small.mp4':'.mp4');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
+const start=()=>{if(!calm)v.play().catch(()=>{})};
+document.readyState==='complete'?start():addEventListener('load',start,{once:true});
+
+// Load the still picture of each video only when it is about to come into view, in a size that fits.
+const stills=new IntersectionObserver(es=>es.forEach(({isIntersecting,target:t})=>{
+  if(!isIntersecting)return;
+  stills.unobserve(t);
+  const small=!t.classList.contains('pano')&&t.clientWidth*Math.min(devicePixelRatio,2)<=800;
+  t.poster=t.dataset.poster+(small?'-small.webp':'.webp');
+}),{rootMargin:'800px'});
+document.querySelectorAll('video[data-poster]').forEach(t=>stills.observe(t));
 
 // Offer the other language when the browser prefers it. Never redirect, and ask only once.
 const note=document.getElementById('note'),langs=(navigator.languages||[navigator.language||'']).map(l=>l.toLowerCase());

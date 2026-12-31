@@ -16,7 +16,12 @@
 <link rel="alternate" hreflang="en" href="https://antoniobenfante.com/">
 <link rel="alternate" hreflang="it" href="https://antoniobenfante.com/it/">
 <link rel="alternate" hreflang="x-default" href="https://antoniobenfante.com/">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="media/hero-small.webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero.webp" media="(min-width:600.02px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="room">
@@ -33,7 +38,7 @@
     </ul>
   </div>
   <div class="screen">
-    <video id="hero" src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="metadata" aria-label="Turin in 3D: thousands of buildings coloured by use, seen across a curved panoramic screen"></video>
+    <video id="hero" data-src="media/hero" muted loop playsinline preload="none" aria-label="Turin in 3D: thousands of buildings coloured by use, seen across a curved panoramic screen"></video>
     <button id="toggle" type="button" data-play="Play" data-pause="Pause">Play</button>
   </div>
   <div class="wrap under"><p>Every building in this view comes from real data. I built it for a room with a 220° projection screen.</p></div>
@@ -49,9 +54,9 @@
         <p>My master’s thesis is a prototype that lets local decision makers explore building data together, on a map of Turin and its surroundings. It runs in the Decision Theatre at Politecnico di Torino’s Energy Center.</p>
         <p>Lab staff and my tutors found it noticeably smoother and better looking than the lab’s earlier visualisations.</p>
       </div>
-      <figure class="media"><img src="media/room.webp" width="1280" height="949" alt="The projection room: a curved screen wraps around a desk and shows the 3D city, with projectors on the ceiling"><figcaption>The application running in the Decision Theatre.</figcaption></figure>
+      <figure class="media"><img src="media/room.webp" srcset="media/room-small.webp 768w, media/room.webp 1280w" sizes="(max-width:950px) calc(100vw - 2.5rem), 35rem" loading="lazy" width="1280" height="949" alt="The projection room: a curved screen wraps around a desk and shows the 3D city, with projectors on the ceiling"><figcaption>The application running in the Decision Theatre.</figcaption></figure>
     </div>
-    <figure class="wide"><video class="pano" src="media/building-data.mp4" poster="media/building-data.jpg" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Pointing at a building shows its data. Blue is residential, green is production and red is services.</figcaption></figure>
+    <figure class="wide"><video class="pano" src="media/building-data.mp4" data-poster="media/building-data" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Pointing at a building shows its data. Blue is residential, green is production and red is services.</figcaption></figure>
     <div class="cols">
       <div>
         <h3 id="curved-screen">Fitting a curved screen</h3>
@@ -62,8 +67,8 @@
         <h3 id="whole-city">Drawing a whole city</h3>
         <p>The map holds more than 300,000 buildings and 24 million polygons, with up to an estimated 100,000 buildings on screen at once. To run it in real time on a high-end machine, I combined meshes, shared one material and loaded areas by distance. Memory use during pre-processing fell from 30 GB to under 3 GB.</p>
       </div>
-      <figure><video src="media/wireframe.mp4" poster="media/wireframe.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>The city split into areas, in wireframe.</figcaption></figure>
-      <figure><video src="media/distance.mp4" poster="media/distance.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Buildings load as the viewpoint gets closer.</figcaption></figure>
+      <figure><video src="media/wireframe.mp4" data-poster="media/wireframe" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>The city split into areas, in wireframe.</figcaption></figure>
+      <figure><video src="media/distance.mp4" data-poster="media/distance" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Buildings load as the viewpoint gets closer.</figcaption></figure>
     </div>
     <p class="credit" style="margin-top:1.75rem">Master’s thesis, Politecnico di Torino, 2024, with the Energy Security Transition Lab. Tutors: Andrea Bottino, Ettore Francesco Bompard and Francesco Strada.</p>
   </section>
@@ -78,8 +83,8 @@
         <p>I modelled the coin, the bobsledder, the golden dog and the coffin dancers, and rigged the purple hand. The lights on the “To the moon” arc are made with geometry nodes.</p>
       </div>
       <div class="media">
-        <figure><video src="media/animation.mp4" poster="media/animation.jpg" width="1280" height="720" controls playsinline preload="none"></video><figcaption>With sound. Also <a href="https://youtu.be/QlxJbs9n0_0">on YouTube</a>.</figcaption></figure>
-        <div class="models"><img src="media/coffin_dancers.webp" width="640" height="480" alt="3D model of four dancers in black suits carrying a wooden coffin"><img src="media/bobsledder.webp" width="640" height="480" alt="3D model of a bobsledder in a yellow suit and a watermelon helmet"></div>
+        <figure><video src="media/animation.mp4" data-poster="media/animation" width="1280" height="720" controls playsinline preload="none"></video><figcaption>With sound. Also <a href="https://youtu.be/QlxJbs9n0_0">on YouTube</a>.</figcaption></figure>
+        <div class="models"><img loading="lazy" src="media/coffin_dancers.webp" width="640" height="480" alt="3D model of four dancers in black suits carrying a wooden coffin"><img loading="lazy" src="media/bobsledder.webp" width="640" height="480" alt="3D model of a bobsledder in a yellow suit and a watermelon helmet"></div>
       </div>
     </div>
     <p class="credit" style="margin-top:1.25rem">Politecnico di Torino, 2020/2021, with Gianluca Panza.</p>
@@ -94,7 +99,7 @@
         <p>The hardest part was making physics and animation work together, with controls that feel smooth and easy for a child. I also guided teammates without a technical background as they built the map.</p>
         <p><a href="https://abenfante.itch.io/wind-of-change">Download it for Windows on itch.io</a></p>
       </div>
-      <figure class="media"><video src="media/wind.mp4" poster="media/wind.jpg" width="1280" height="720" controls muted playsinline preload="none"></video><figcaption>45 seconds of gameplay, no sound.</figcaption></figure>
+      <figure class="media"><video src="media/wind.mp4" data-poster="media/wind" width="1280" height="720" controls muted playsinline preload="none"></video><figcaption>45 seconds of gameplay, no sound.</figcaption></figure>
     </div>
     <p class="credit" style="margin-top:1.25rem">Team project for the virtual reality course at Politecnico di Torino, 2021. Full credits are on the itch.io page.</p>
   </section>
@@ -108,7 +113,7 @@
         <p>A webcam follows your head and the view shifts with it, so the flat screen looks like an opening onto a 3D scene.</p>
         <p>From the position and size of your face in the webcam image, my code works out where your head is in 3D. The virtual camera moves there, and its lens shift and focal length change to match, so the edges of the scene stay fixed to the screen like a window frame.</p>
       </div>
-      <figure class="media"><video src="media/window.mp4" poster="media/window.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="A laptop with a webcam on top. As the camera moves, the room on the screen shifts in perspective, as if it extended behind the display"></video><figcaption>Nine seconds, no sound. Also <a href="https://www.youtube.com/watch?v=1QS7nWThBNY">on YouTube</a>.</figcaption></figure>
+      <figure class="media"><video src="media/window.mp4" data-poster="media/window" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="A laptop with a webcam on top. As the camera moves, the room on the screen shifts in perspective, as if it extended behind the display"></video><figcaption>Nine seconds, no sound. Also <a href="https://www.youtube.com/watch?v=1QS7nWThBNY">on YouTube</a>.</figcaption></figure>
     </div>
     <p class="credit" style="margin-top:1.25rem">Project for the image processing and computer vision course at Politecnico di Torino, 2022 to 2024, with Chiara Sanfilippo, who wrote the face detection in Python with OpenCV.</p>
   </section>
@@ -123,7 +128,7 @@
         <p>I’m still adjusting it as I play with it. I may add another button or two to make it easier to use, and I’m gathering feedback from musician friends to improve its functionality.</p>
       </div>
       <div class="media">
-        <figure><video src="media/pedal.mp4" poster="media/pedal.jpg" width="1280" height="720" controls playsinline preload="none"></video><figcaption>One-minute demo with sound, working the pedal by hand. Also <a href="https://youtu.be/WXZyFFr0x9g">on YouTube</a>.</figcaption></figure>
+        <figure><video src="media/pedal.mp4" data-poster="media/pedal" width="1280" height="720" controls playsinline preload="none"></video><figcaption>One-minute demo with sound, working the pedal by hand. Also <a href="https://youtu.be/WXZyFFr0x9g">on YouTube</a>.</figcaption></figure>
         <div class="models"><figure><img src="media/pedal-before.webp" width="640" height="853" loading="lazy" alt="The old pedal, open: four jacks and a blue footswitch joined by grey and black wires"><figcaption>Before: the old pedal.</figcaption></figure><figure><img src="media/pedal-after.webp" width="640" height="853" loading="lazy" alt="The same case, open: an Arduino board, a new footswitch and coloured wiring"><figcaption>After: the same case, with the Arduino and my wiring.</figcaption></figure></div>
       </div>
     </div>
@@ -148,7 +153,7 @@
   <section id="motion">
     <h2>Motion graphics</h2>
     <ul class="key"><li class="art">Blender</li></ul>
-    <figure class="wide"><video src="media/reel.mp4" poster="media/reel.jpg" width="960" height="540" controls muted loop playsinline preload="none"></video><figcaption>Personal loops, a logo proposal for the band The Moqui Marbles and graphics for a student podcast.</figcaption></figure>
+    <figure class="wide"><video src="media/reel.mp4" data-poster="media/reel" width="960" height="540" controls muted loop playsinline preload="none"></video><figcaption>Personal loops, a logo proposal for the band The Moqui Marbles and graphics for a student podcast.</figcaption></figure>
     <h3 id="team-projects" style="margin-top:2.75rem">Smaller team projects</h3>
     <ul class="lines" style="margin-top:.9rem">
       <li><b>Domopot, 2022.</b> A connected plant pot, made in a student team. I wrote most of the firmware, for ESP8266 and Arduino.</li>
@@ -178,6 +183,6 @@
 
 <footer><div class="wrap"><p>Write to me at <a href="mailto:abenfante97@gmail.com">abenfante97@gmail.com</a> or on <a href="https://www.linkedin.com/in/antonio-benfante">LinkedIn</a>.</p></div></footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

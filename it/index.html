@@ -16,7 +16,12 @@
 <link rel="alternate" hreflang="en" href="https://antoniobenfante.com/">
 <link rel="alternate" hreflang="it" href="https://antoniobenfante.com/it/">
 <link rel="alternate" hreflang="x-default" href="https://antoniobenfante.com/">
-<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" as="image" href="../media/hero-small.webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" as="image" href="../media/hero.webp" media="(min-width:600.02px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/archivo-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
 <header class="room">
@@ -33,7 +38,7 @@
     </ul>
   </div>
   <div class="screen">
-    <video id="hero" src="../media/hero.mp4" poster="../media/hero.jpg" muted loop playsinline preload="metadata" aria-label="Torino in 3D: migliaia di edifici colorati in base all’uso, su uno schermo panoramico curvo"></video>
+    <video id="hero" data-src="../media/hero" muted loop playsinline preload="none" aria-label="Torino in 3D: migliaia di edifici colorati in base all’uso, su uno schermo panoramico curvo"></video>
     <button id="toggle" type="button" data-play="Riproduci" data-pause="Pausa">Riproduci</button>
   </div>
   <div class="wrap under"><p>Ogni edificio in questa vista nasce da dati reali. L’ho realizzata per una sala con uno schermo di proiezione a 220°.</p></div>
@@ -49,9 +54,9 @@
         <p>La mia tesi magistrale è un prototipo che permette ai decisori locali di esplorare insieme i dati degli edifici, su una mappa di Torino e dintorni. Funziona nel Decision Theatre dell’Energy Center del Politecnico di Torino.</p>
         <p>Il personale del laboratorio e i miei relatori l’hanno trovato molto più fluido e curato nell’aspetto rispetto alle visualizzazioni precedenti del laboratorio.</p>
       </div>
-      <figure class="media"><img src="../media/room.webp" width="1280" height="949" alt="La sala di proiezione: uno schermo curvo circonda una scrivania e mostra la città in 3D, con i proiettori sul soffitto"><figcaption>L’applicazione in funzione nel Decision Theatre.</figcaption></figure>
+      <figure class="media"><img src="../media/room.webp" srcset="../media/room-small.webp 768w, ../media/room.webp 1280w" sizes="(max-width:950px) calc(100vw - 2.5rem), 35rem" loading="lazy" width="1280" height="949" alt="La sala di proiezione: uno schermo curvo circonda una scrivania e mostra la città in 3D, con i proiettori sul soffitto"><figcaption>L’applicazione in funzione nel Decision Theatre.</figcaption></figure>
     </div>
-    <figure class="wide"><video class="pano" src="../media/building-data.mp4" poster="../media/building-data.jpg" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Puntando un edificio compaiono i suoi dati. Il blu indica il residenziale, il verde la produzione e il rosso i servizi.</figcaption></figure>
+    <figure class="wide"><video class="pano" src="../media/building-data.mp4" data-poster="../media/building-data" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Puntando un edificio compaiono i suoi dati. Il blu indica il residenziale, il verde la produzione e il rosso i servizi.</figcaption></figure>
     <div class="cols">
       <div>
         <h3 id="curved-screen">Adattarsi a uno schermo curvo</h3>
@@ -62,8 +67,8 @@
         <h3 id="whole-city">Disegnare una città intera</h3>
         <p>La mappa contiene oltre 300.000 edifici e 24 milioni di poligoni, con fino a 100.000 edifici (stima) sullo schermo nello stesso momento. Per farla funzionare in tempo reale su un computer di fascia alta ho unito le mesh, usato un solo materiale condiviso e caricato le zone in base alla distanza. La memoria usata in pre-elaborazione è scesa da 30 GB a meno di 3 GB.</p>
       </div>
-      <figure><video src="../media/wireframe.mp4" poster="../media/wireframe.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>La città divisa in zone, in wireframe.</figcaption></figure>
-      <figure><video src="../media/distance.mp4" poster="../media/distance.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Gli edifici si caricano quando il punto di vista si avvicina.</figcaption></figure>
+      <figure><video src="../media/wireframe.mp4" data-poster="../media/wireframe" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>La città divisa in zone, in wireframe.</figcaption></figure>
+      <figure><video src="../media/distance.mp4" data-poster="../media/distance" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Gli edifici si caricano quando il punto di vista si avvicina.</figcaption></figure>
     </div>
     <p class="credit" style="margin-top:1.75rem">Tesi magistrale, Politecnico di Torino, 2024, con l’Energy Security Transition Lab. Relatori: Andrea Bottino, Ettore Francesco Bompard e Francesco Strada.</p>
   </section>
@@ -78,8 +83,8 @@
         <p>Ho modellato la moneta, il bobbista, il cane dorato e i coffin dancers, e ho fatto il rigging della mano viola. Le luci sull’arco “To the moon” sono realizzate con i geometry nodes.</p>
       </div>
       <div class="media">
-        <figure><video src="../media/animation.mp4" poster="../media/animation.jpg" width="1280" height="720" controls playsinline preload="none"></video><figcaption>Con audio. Anche <a href="https://youtu.be/QlxJbs9n0_0">su YouTube</a>.</figcaption></figure>
-        <div class="models"><img src="../media/coffin_dancers.webp" width="640" height="480" alt="Modello 3D di quattro ballerini in abito nero che portano una bara di legno"><img src="../media/bobsledder.webp" width="640" height="480" alt="Modello 3D di un bobbista con tuta gialla e casco a forma di anguria"></div>
+        <figure><video src="../media/animation.mp4" data-poster="../media/animation" width="1280" height="720" controls playsinline preload="none"></video><figcaption>Con audio. Anche <a href="https://youtu.be/QlxJbs9n0_0">su YouTube</a>.</figcaption></figure>
+        <div class="models"><img loading="lazy" src="../media/coffin_dancers.webp" width="640" height="480" alt="Modello 3D di quattro ballerini in abito nero che portano una bara di legno"><img loading="lazy" src="../media/bobsledder.webp" width="640" height="480" alt="Modello 3D di un bobbista con tuta gialla e casco a forma di anguria"></div>
       </div>
     </div>
     <p class="credit" style="margin-top:1.25rem">Politecnico di Torino, 2020/2021, con Gianluca Panza.</p>
@@ -94,7 +99,7 @@
         <p>La parte più difficile è stata far lavorare insieme fisica e animazione, con comandi fluidi e facili per un bambino. Ho anche guidato i compagni di team non tecnici nella costruzione della mappa.</p>
         <p><a href="https://abenfante.itch.io/wind-of-change">Scaricalo per Windows su itch.io</a></p>
       </div>
-      <figure class="media"><video src="../media/wind.mp4" poster="../media/wind.jpg" width="1280" height="720" controls muted playsinline preload="none"></video><figcaption>45 secondi di gioco, senza audio.</figcaption></figure>
+      <figure class="media"><video src="../media/wind.mp4" data-poster="../media/wind" width="1280" height="720" controls muted playsinline preload="none"></video><figcaption>45 secondi di gioco, senza audio.</figcaption></figure>
     </div>
     <p class="credit" style="margin-top:1.25rem">Progetto di gruppo per il corso di realtà virtuale del Politecnico di Torino, 2021. I crediti completi sono sulla pagina itch.io.</p>
   </section>
@@ -108,7 +113,7 @@
         <p>Una webcam segue la testa di chi guarda e la vista si sposta di conseguenza, così lo schermo piatto sembra un’apertura su una scena 3D.</p>
         <p>Dalla posizione e dalla dimensione del volto nell’immagine della webcam, il mio codice calcola dove si trova la testa nello spazio 3D. La telecamera virtuale si sposta in quel punto e adatta il lens shift e la lunghezza focale, così i bordi della scena restano fissi allo schermo come la cornice di una finestra.</p>
       </div>
-      <figure class="media"><video src="../media/window.mp4" poster="../media/window.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Un portatile con una webcam in cima. Quando la telecamera si muove, la stanza sullo schermo cambia prospettiva, come se continuasse dietro il display"></video><figcaption>Nove secondi, senza audio. Anche <a href="https://www.youtube.com/watch?v=1QS7nWThBNY">su YouTube</a>.</figcaption></figure>
+      <figure class="media"><video src="../media/window.mp4" data-poster="../media/window" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Un portatile con una webcam in cima. Quando la telecamera si muove, la stanza sullo schermo cambia prospettiva, come se continuasse dietro il display"></video><figcaption>Nove secondi, senza audio. Anche <a href="https://www.youtube.com/watch?v=1QS7nWThBNY">su YouTube</a>.</figcaption></figure>
     </div>
     <p class="credit" style="margin-top:1.25rem">Progetto per il corso di elaborazione delle immagini e computer vision del Politecnico di Torino, dal 2022 al 2024, con Chiara Sanfilippo, che ha scritto il rilevamento del volto in Python con OpenCV.</p>
   </section>
@@ -123,7 +128,7 @@
         <p>Lo sto ancora perfezionando mentre lo uso per suonare. Potrei aggiungere un altro pulsante o due per renderlo più facile da usare, e sto raccogliendo i pareri di amici musicisti per migliorarne le funzioni.</p>
       </div>
       <div class="media">
-        <figure><video src="../media/pedal.mp4" poster="../media/pedal.jpg" width="1280" height="720" controls playsinline preload="none"></video><figcaption>Demo di un minuto con audio, azionando il pedale a mano. Anche <a href="https://youtu.be/WXZyFFr0x9g">su YouTube</a>.</figcaption></figure>
+        <figure><video src="../media/pedal.mp4" data-poster="../media/pedal" width="1280" height="720" controls playsinline preload="none"></video><figcaption>Demo di un minuto con audio, azionando il pedale a mano. Anche <a href="https://youtu.be/WXZyFFr0x9g">su YouTube</a>.</figcaption></figure>
         <div class="models"><figure><img src="../media/pedal-before.webp" width="640" height="853" loading="lazy" alt="Il vecchio pedale aperto: quattro jack e un interruttore blu collegati da fili grigi e neri"><figcaption>Prima: il vecchio pedale.</figcaption></figure><figure><img src="../media/pedal-after.webp" width="640" height="853" loading="lazy" alt="La stessa custodia aperta: una scheda Arduino, un nuovo interruttore e fili colorati"><figcaption>Dopo: la stessa custodia, con l’Arduino e i miei collegamenti.</figcaption></figure></div>
       </div>
     </div>
@@ -148,7 +153,7 @@
   <section id="motion">
     <h2>Motion graphics</h2>
     <ul class="key"><li class="art">Blender</li></ul>
-    <figure class="wide"><video src="../media/reel.mp4" poster="../media/reel.jpg" width="960" height="540" controls muted loop playsinline preload="none"></video><figcaption>Loop personali, una proposta di logo per la band The Moqui Marbles e la grafica per un podcast studentesco.</figcaption></figure>
+    <figure class="wide"><video src="../media/reel.mp4" data-poster="../media/reel" width="960" height="540" controls muted loop playsinline preload="none"></video><figcaption>Loop personali, una proposta di logo per la band The Moqui Marbles e la grafica per un podcast studentesco.</figcaption></figure>
     <h3 id="team-projects" style="margin-top:2.75rem">Progetti di gruppo più piccoli</h3>
     <ul class="lines" style="margin-top:.9rem">
       <li><b>Domopot, 2022.</b> Un vaso connesso per piante, realizzato in un team di studenti. Ho scritto gran parte del firmware, per ESP8266 e Arduino.</li>
@@ -178,6 +183,6 @@
 
 <footer><div class="wrap"><p>Scrivimi a <a href="mailto:abenfante97@gmail.com">abenfante97@gmail.com</a> o su <a href="https://www.linkedin.com/in/antonio-benfante">LinkedIn</a>.</p></div></footer>
 
-<script src="../script.js"></script>
+<script src="../script.js?v=2"></script>
 </body>
 </html>

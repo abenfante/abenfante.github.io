@@ -24,7 +24,8 @@ h1{font-size:clamp(1.9rem,5.2vw,3.9rem);letter-spacing:-.02em}
 .note button{font:inherit;font-size:.9rem;color:#bfd6de;background:none;border:0;padding:.45rem 0 .45rem 1rem;min-height:44px;cursor:pointer}
 .note button:hover{color:#eaf4f7;text-decoration:underline}
 .screen{position:relative}
-.screen video{width:100%;height:clamp(210px,25vw,620px);object-fit:cover;object-position:62% 50%}
+.screen video{width:100%;height:clamp(210px,25vw,620px);object-fit:cover;object-position:62% 50%;background:url(media/hero.webp) 62% 50%/cover}
+@media (max-width:600px){.screen video{background-image:url(media/hero-small.webp)}}
 .screen button{position:absolute;right:max(1rem,calc(50% - 37rem));bottom:0;font:inherit;font-size:.9rem;color:#eaf4f7;background:var(--room);border:1px solid #58717a;border-radius:4px;padding:.45rem .8rem;min-height:44px;cursor:pointer}
 .screen button:hover{border-color:#eaf4f7}
 .under{padding:.9rem 0 1.6rem;color:#bfd6de;font-size:.95rem}
