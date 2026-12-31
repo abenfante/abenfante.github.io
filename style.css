@@ -2,7 +2,7 @@
 @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root{--room:#0d1c21;--haze:#e9f0f3;--ink:#13262d;--soft:#47606a;--line:#c4d3d9;--blue:#125fa8;--b:#2f86d6;--r:#d9665f;--g:#7fb83a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--haze);color:var(--ink);font:400 1.0625rem/1.6 Archivo,"Helvetica Neue",Arial,sans-serif}
 img,video{display:block;max-width:100%;height:auto}
 a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}
@@ -61,4 +61,3 @@ footer p{margin:0}
 @media (min-width:1200px){.even p{font-size:1.2rem}.even .part{font-size:1.36rem}}
 @media (max-width:950px){.even{grid-template-columns:minmax(0,1fr)}.even .media{order:-1}}
 @media (max-width:800px){.lead,.cols{grid-template-columns:minmax(0,1fr)}.lead .media{order:-1}.screen video{height:230px}.pano{height:210px;object-fit:cover;object-position:35% 50%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
