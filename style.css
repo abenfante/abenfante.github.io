@@ -38,6 +38,13 @@ main section{padding:clamp(2.75rem,6vw,5rem) 0;border-top:1px solid var(--line)}
 main section:first-child{border:0}
 h2{font-size:clamp(1.45rem,3vw,2.3rem);letter-spacing:-.01em;margin-bottom:.7rem}
 h3{font-size:1.08rem;margin-bottom:.4rem}
+main h2[id],main h3[id]{scroll-margin-top:1.5rem}
+.anchor{display:inline-block;vertical-align:middle;padding:.75rem;margin:-.75rem -.75rem -.75rem -.15rem;color:var(--soft);opacity:.55}
+.anchor svg{display:block;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.anchor:hover,.anchor:focus-visible{color:var(--blue);opacity:1}
+@media (hover:hover){.anchor{opacity:0}:is(h2,h3):hover .anchor,.anchor:focus-visible{opacity:1}}
+.copied{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);margin:0;padding:.6rem 1.1rem;border-radius:4px;background:var(--room);color:#eaf4f7;visibility:hidden}
+.copied.on{visibility:visible}
 .part{font-size:1.15rem;line-height:1.5;margin:1.25rem 0 1.25rem}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,3.5rem);align-items:start}
 .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:1.75rem clamp(1.5rem,4vw,3.5rem);align-items:start}

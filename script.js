@@ -23,3 +23,22 @@ if(location.hash){
     if(target&&!moved)target.scrollIntoView({behavior:'instant'});
   }));
 }
+
+// A link icon beside each heading copies the address of that part of the page.
+const words=document.documentElement.lang==='it'?{copy:'Copia il link a questa parte',done:'Link copiato'}:{copy:'Copy the link to this part',done:'Link copied'};
+const status=document.createElement('p');
+status.className='copied';status.setAttribute('role','status');document.body.append(status);
+let clear;
+document.querySelectorAll('main h2, main h3').forEach(h=>{
+  const id=h.id||h.closest('section').id,link=document.createElement('a');
+  link.className='anchor';link.href='#'+id;link.title=words.copy;link.setAttribute('aria-label',words.copy);
+  link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg>';
+  link.addEventListener('click',async e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||!navigator.clipboard)return;
+    e.preventDefault();
+    try{await navigator.clipboard.writeText(location.origin+location.pathname+'#'+id)}catch{location.hash=id;return}
+    status.textContent=words.done;status.classList.add('on');
+    clearTimeout(clear);clear=setTimeout(()=>{status.classList.remove('on');status.textContent=''},2000);
+  });
+  h.append(link);
+});

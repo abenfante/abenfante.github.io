@@ -54,12 +54,12 @@
     <figure class="wide"><video class="pano" src="media/building-data.mp4" poster="media/building-data.jpg" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Pointing at a building shows its data. Blue is residential, green is production and red is services.</figcaption></figure>
     <div class="cols">
       <div>
-        <h3>Fitting a curved screen</h3>
+        <h3 id="curved-screen">Fitting a curved screen</h3>
         <p>A single flat camera view does not fit a 220° cylinder. I used three virtual cameras that together cover 270°, then stitched and warped them with a shader I adapted to this screen.</p>
         <p>I removed looking up and down, because it could be jarring on a panoramic screen.</p>
       </div>
       <div>
-        <h3>Drawing a whole city</h3>
+        <h3 id="whole-city">Drawing a whole city</h3>
         <p>The map holds more than 300,000 buildings and 24 million polygons, with up to an estimated 100,000 buildings on screen at once. To run it in real time on a high-end machine, I combined meshes, shared one material and loaded areas by distance. Memory use during pre-processing fell from 30 GB to under 3 GB.</p>
       </div>
       <figure><video src="media/wireframe.mp4" poster="media/wireframe.jpg" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>The city split into areas, in wireframe.</figcaption></figure>
@@ -149,7 +149,7 @@
     <h2>Motion graphics</h2>
     <ul class="key"><li class="art">Blender</li></ul>
     <figure class="wide"><video src="media/reel.mp4" poster="media/reel.jpg" width="960" height="540" controls muted loop playsinline preload="none"></video><figcaption>Personal loops, a logo proposal for the band The Moqui Marbles and graphics for a student podcast.</figcaption></figure>
-    <h3 style="margin-top:2.75rem">Smaller team projects</h3>
+    <h3 id="team-projects" style="margin-top:2.75rem">Smaller team projects</h3>
     <ul class="lines" style="margin-top:.9rem">
       <li><b>Domopot, 2022.</b> A connected plant pot, made in a student team. I wrote most of the firmware, for ESP8266 and Arduino.</li>
       <li><b>SoapOpera, 2025.</b> A bubble game made in a weekend at Global Game Jam. I made the wind zones, the bubble material, the fire and the interface.</li>
@@ -167,7 +167,7 @@
         <p>I am not authorised to show pictures of this work.</p>
       </div>
       <div>
-        <h2>About</h2>
+        <h2 id="about">About</h2>
         <p>I have a master’s degree in Cinema and Media Engineering and a bachelor’s in Electronics and Communications Engineering, both from Politecnico di Torino.</p>
         <p>I am on the board of FabLab Western Sicily. I have taught electronics, 3D printing, 3D modelling and VR in classes of up to 50 high school students.</p>
         <p>I speak Italian and English.</p>
