@@ -63,9 +63,11 @@ figcaption{font-size:.92rem;line-height:1.45;color:var(--soft);padding-top:.55re
 .lines{list-style:none;padding:0;margin:2.25rem 0 0}
 .lines li{padding:.9rem 0;border-top:1px solid var(--line);max-width:none}
 .lines b{font-weight:600}
+.choices{margin:.9rem 0 2.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,4vw,3.5rem)}
+.choices b{display:block}
 footer{background:var(--room);color:#eaf4f7;padding:2.5rem 0 3rem}
 footer a{color:#9fd0f7}
 footer p{margin:0}
 @media (min-width:1200px){.even p{font-size:1.2rem}.even .part{font-size:1.36rem}}
 @media (max-width:950px){.even{grid-template-columns:minmax(0,1fr)}.even .media{order:-1}}
-@media (max-width:800px){.lead,.cols{grid-template-columns:minmax(0,1fr)}.lead .media{order:-1}.screen video{height:230px}.pano{height:210px;object-fit:cover;object-position:35% 50%}}
+@media (max-width:800px){.choices{grid-template-columns:minmax(0,1fr)}.lead,.cols{grid-template-columns:minmax(0,1fr)}.lead .media{order:-1}.screen video{height:230px}.pano{height:210px;object-fit:cover;object-position:35% 50%}}

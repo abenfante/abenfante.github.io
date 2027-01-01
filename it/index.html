@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="../media/hero-small.webp" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="../media/hero.webp" media="(min-width:600.02px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/archivo-latin.woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://antoniobenfante.com/it/", "inLanguage": "it", "mainEntity": {"@type": "Person", "@id": "https://antoniobenfante.com/#person", "name": "Antonio Benfante", "jobTitle": "XR Engineer", "url": "https://antoniobenfante.com/", "address": {"@type": "PostalAddress", "addressLocality": "Torino", "addressCountry": "IT"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Politecnico di Torino"}, "sameAs": ["https://www.linkedin.com/in/antonio-benfante", "https://abenfante.itch.io"]}}</script>
 </head>
 <body>
@@ -52,21 +52,31 @@
       <div>
         <p class="part" style="margin-top:0"><strong>Il mio ruolo:</strong> ho sviluppato tutto il software e misurato la sala. I computer e l’impianto di proiezione del laboratorio c’erano già.</p>
         <p>La mia tesi magistrale è un prototipo che permette ai decisori locali di esplorare insieme i dati degli edifici, su una mappa di Torino e dintorni. Funziona nel Decision Theatre dell’Energy Center del Politecnico di Torino.</p>
-        <p>Il personale del laboratorio e i miei relatori l’hanno trovato molto più fluido e curato nell’aspetto rispetto alle visualizzazioni precedenti del laboratorio.</p>
+        <p>Prima, il laboratorio faticava a mostrare in modo fluido i dati di tutti gli edifici di Torino. Il personale del laboratorio e i miei relatori hanno trovato il mio prototipo molto più fluido e curato nell’aspetto rispetto alle visualizzazioni precedenti del laboratorio.</p>
       </div>
       <figure class="media"><img src="../media/room.webp" srcset="../media/room-small.webp 768w, ../media/room.webp 1280w" sizes="(max-width:950px) calc(100vw - 2.5rem), 35rem" loading="lazy" width="1280" height="949" alt="La sala di proiezione: uno schermo curvo circonda una scrivania e mostra la città in 3D, con i proiettori sul soffitto"><figcaption>L’applicazione in funzione nel Decision Theatre.</figcaption></figure>
     </div>
     <figure class="wide"><video class="pano" src="../media/building-data.mp4" data-poster="../media/building-data" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Puntando un edificio compaiono i suoi dati. Il blu indica il residenziale, il verde la produzione e il rosso i servizi.</figcaption></figure>
+    <h3 id="design">Scelte di design</h3>
+    <ul class="lines choices">
+      <li><b>Si guarda solo a destra e a sinistra.</b> Lo schermo occupa gran parte del campo visivo, come il parabrezza di un’astronave. Guardare in alto o in basso, come in un gioco in prima persona, avrebbe dato la sensazione che la stanza si inclinasse, quindi ho tolto questa possibilità.</li>
+      <li><b>Prima si vola, poi si legge.</b> In volo il mouse orienta la vista. Per leggere i dati di un edificio si cambia modalità: la vista si blocca e il mouse diventa un puntatore. Così i comandi restano semplici, e la vista ferma nasconde eventuali scatti mentre gli edifici vicini diventano selezionabili.</li>
+      <li><b>Dati a una distanza comoda.</b> Gli edifici lontani sono troppo piccoli da puntare, e renderli tutti selezionabili insieme sarebbe troppo lento. Ho scelto la distanza massima cercando un equilibrio tra prestazioni e facilità d’uso: si può selezionare ogni edificio che si vede comodamente.</li>
+      <li><b>Tasti familiari.</b> Ho iniziato con i tasti WASD dei videogiochi, poi ho aggiunto le frecce e i tasti pagina per rendere gli spostamenti più intuitivi.</li>
+      <li><b>Prima una città fluida, poi un’interfaccia più ricca.</b> I miei primi mock-up in Figma prevedevano un’interfaccia molto più approfondita per esplorare i dati. L’ho messa da parte per dedicare il mio tempo alla visualizzazione 3D.</li>
+    </ul>
     <div class="cols">
       <div>
         <h3 id="curved-screen">Adattarsi a uno schermo curvo</h3>
-        <p>L’immagine piana di una sola telecamera non si adatta a un cilindro di 220°. Ho usato tre telecamere virtuali che insieme coprono 270°, poi le ho unite e deformate con uno shader che ho adattato a questo schermo.</p>
-        <p>Ho tolto la possibilità di guardare in alto e in basso, perché su uno schermo panoramico poteva dare fastidio.</p>
+        <p>L’immagine piana di una sola telecamera non si adatta a un cilindro di 220°. Una vera telecamera cilindrica avrebbe richiesto di rifare troppa parte del sistema di rendering. Tante telecamere sottili affiancate avrebbero dato un’immagine migliore all’aumentare del loro numero, ma a scapito della fluidità.</p>
+        <p>Ho scelto tre telecamere virtuali che insieme coprono 270°, poi le ho unite e deformate con uno shader che ho adattato a questo schermo. I CAVE, sale di realtà virtuale con le pareti proiettate, funzionano in modo simile.</p>
       </div>
       <div>
         <h3 id="whole-city">Disegnare una città intera</h3>
         <p>La mappa contiene oltre 300.000 edifici e 24 milioni di poligoni, con fino a 100.000 edifici (stima) sullo schermo nello stesso momento. Per farla funzionare in tempo reale su un computer di fascia alta ho unito le mesh, usato un solo materiale condiviso e caricato le zone in base alla distanza. La memoria usata in pre-elaborazione è scesa da 30 GB a meno di 3 GB.</p>
       </div>
+      <figure><img src="../media/camera-options.webp" width="780" height="438" loading="lazy" alt="Due disegni a linee: a sinistra una telecamera composta da tante fette sottili disposte in curva, a destra una telecamera normale con l’immagine piana"><figcaption>Tante telecamere sottili, a sinistra, e una sola telecamera piana, a destra.</figcaption></figure>
+      <figure><img src="../media/three-cameras.webp" width="780" height="438" loading="lazy" alt="Disegno a linee di tre inquadrature piane, unite ai bordi, dentro uno schermo curvo"><figcaption>La mia scelta: tre telecamere dentro la curva dello schermo.</figcaption></figure>
       <figure><video src="../media/wireframe.mp4" data-poster="../media/wireframe" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>La città divisa in zone, in wireframe.</figcaption></figure>
       <figure><video src="../media/distance.mp4" data-poster="../media/distance" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Gli edifici si caricano quando il punto di vista si avvicina.</figcaption></figure>
     </div>
@@ -168,7 +178,7 @@
         <p>Da febbraio 2024 lavoro come XR engineer in TXT e-tech, in consulenza per Leonardo, su software VR per la formazione sulle procedure di manutenzione e di volo degli aeromobili.</p>
         <p>Ho iniziato da una procedura di addestramento XR, a metà progetto. Ho corretto funzionalità insieme al loro autore e integrato un gilet aptico, una pedana per camminare in VR, un pad vibrante per il visore e i Vive tracker.</p>
         <p>Ho poi sviluppato nuove funzionalità per il framework di formazione ed eliminato colli di bottiglia nelle prestazioni e nell’usabilità. Ho ottimizzato il bridge in C# che collega i computer della simulazione fisica a quelli del frontend, portandolo da 180 a oltre 400 variabili mentre l’applicazione desktop manteneva 50 fotogrammi al secondo.</p>
-        <p>In seguito ho realizzato il frontend e l’interfaccia VR di una demo. Ho definito l’architettura di un sottosistema e scritto la maggior parte del suo codice, all’interno di un sistema progettato da altri. La demo ha avuto un buon riscontro dai piloti collaudatori.</p>
+        <p>In seguito ho progettato nel dettaglio l’interfaccia di una demo, partendo da un’idea molto generica, e ne ho realizzato il frontend e l’interfaccia VR. Ho definito l’architettura di un sottosistema e scritto la maggior parte del suo codice, all’interno di un sistema progettato da altri. La demo ha avuto un buon riscontro dai piloti collaudatori.</p>
         <p>Non sono autorizzato a mostrare immagini di questo lavoro.</p>
       </div>
       <div>

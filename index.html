@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="media/hero-small.webp" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/hero.webp" media="(min-width:600.02px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://antoniobenfante.com/", "inLanguage": "en", "mainEntity": {"@type": "Person", "@id": "https://antoniobenfante.com/#person", "name": "Antonio Benfante", "jobTitle": "XR Engineer", "url": "https://antoniobenfante.com/", "address": {"@type": "PostalAddress", "addressLocality": "Turin", "addressCountry": "IT"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Politecnico di Torino"}, "sameAs": ["https://www.linkedin.com/in/antonio-benfante", "https://abenfante.itch.io"]}}</script>
 </head>
 <body>
@@ -52,21 +52,31 @@
       <div>
         <p class="part" style="margin-top:0"><strong>My part:</strong> I developed all the software and measured the room. The lab’s computers and projection hardware were already in place.</p>
         <p>My master’s thesis is a prototype that lets local decision makers explore building data together, on a map of Turin and its surroundings. It runs in the Decision Theatre at Politecnico di Torino’s Energy Center.</p>
-        <p>Lab staff and my tutors found it noticeably smoother and better looking than the lab’s earlier visualisations.</p>
+        <p>Before this, the lab had struggled to show data on all of Turin’s buildings smoothly. Lab staff and my tutors found my version noticeably smoother and better looking than the lab’s earlier visualisations.</p>
       </div>
       <figure class="media"><img src="media/room.webp" srcset="media/room-small.webp 768w, media/room.webp 1280w" sizes="(max-width:950px) calc(100vw - 2.5rem), 35rem" loading="lazy" width="1280" height="949" alt="The projection room: a curved screen wraps around a desk and shows the 3D city, with projectors on the ceiling"><figcaption>The application running in the Decision Theatre.</figcaption></figure>
     </div>
     <figure class="wide"><video class="pano" src="media/building-data.mp4" data-poster="media/building-data" width="1920" height="466" controls muted playsinline preload="none"></video><figcaption>Pointing at a building shows its data. Blue is residential, green is production and red is services.</figcaption></figure>
+    <h3 id="design">Design choices</h3>
+    <ul class="lines choices">
+      <li><b>Looking left and right only.</b> The screen fills most of your field of view, like the windshield of a spaceship. Looking up or down, as in a first-person game, would feel as if the room were tilting, so I removed it.</li>
+      <li><b>Fly first, then read.</b> The mouse turns the view while you fly. To read a building’s data you switch mode: the view locks and the mouse becomes a pointer. This keeps the controls simple, and the still view hides any stutter while the nearby buildings become selectable.</li>
+      <li><b>Data within a comfortable distance.</b> Faraway buildings are too small to point at, and making every building selectable at once would be too slow. I set the range to balance performance and ease of use, so you can select any building you can see comfortably.</li>
+      <li><b>Familiar keys.</b> I started with the WASD keys used in video games, then added the arrow and page keys to make moving around friendlier.</li>
+      <li><b>A smoother city before a deeper interface.</b> My early Figma mock-ups had a much deeper interface for exploring the data. I set it aside to put my time into the 3D view.</li>
+    </ul>
     <div class="cols">
       <div>
         <h3 id="curved-screen">Fitting a curved screen</h3>
-        <p>A single flat camera view does not fit a 220° cylinder. I used three virtual cameras that together cover 270°, then stitched and warped them with a shader I adapted to this screen.</p>
-        <p>I removed looking up and down, because it could be jarring on a panoramic screen.</p>
+        <p>A single flat camera view does not fit a 220° cylinder. A true cylindrical camera would have meant rebuilding too much of the rendering system. Many thin camera slices side by side would have looked better the more I added, but run slower.</p>
+        <p>I chose three virtual cameras that together cover 270°, then stitched and warped them with a shader I adapted to this screen. CAVE systems, virtual reality rooms with projected walls, work in a similar way.</p>
       </div>
       <div>
         <h3 id="whole-city">Drawing a whole city</h3>
         <p>The map holds more than 300,000 buildings and 24 million polygons, with up to an estimated 100,000 buildings on screen at once. To run it in real time on a high-end machine, I combined meshes, shared one material and loaded areas by distance. Memory use during pre-processing fell from 30 GB to under 3 GB.</p>
       </div>
+      <figure><img src="media/camera-options.webp" width="780" height="438" loading="lazy" alt="Two line drawings: on the left, a camera made of many thin slices arranged in a curve; on the right, an ordinary camera with a flat image"><figcaption>Many thin camera slices, left, and a single flat camera, right.</figcaption></figure>
+      <figure><img src="media/three-cameras.webp" width="780" height="438" loading="lazy" alt="Line drawing of three flat camera views, joined at the edges, inside a curved screen"><figcaption>My choice: three cameras inside the curve of the screen.</figcaption></figure>
       <figure><video src="media/wireframe.mp4" data-poster="media/wireframe" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>The city split into areas, in wireframe.</figcaption></figure>
       <figure><video src="media/distance.mp4" data-poster="media/distance" width="960" height="772" controls muted playsinline preload="none"></video><figcaption>Buildings load as the viewpoint gets closer.</figcaption></figure>
     </div>
@@ -168,7 +178,7 @@
         <p>Since February 2024 I have been an XR engineer at TXT e-tech, as a consultant for Leonardo, on VR software that trains people to maintain and fly aircraft.</p>
         <p>I started on an XR training procedure, joining halfway through. I fixed features together with their author, and integrated a haptic vest, a walking platform, a vibrating headset pad and Vive trackers.</p>
         <p>I then developed new features for the training framework and removed bottlenecks in performance and usability. I optimised the C# bridge that connects the computers running the physical simulation to those running the front end, raising it from 180 to over 400 variables while the desktop application held 50 frames per second.</p>
-        <p>After that, I built the front end and VR interface of a demo. I decided the architecture of a subsystem and wrote most of its code, within a system designed by others. Professional test pilots gave good feedback.</p>
+        <p>After that, I designed the interface of a demo in detail, starting from a very broad idea, and built its front end and VR interface. I decided the architecture of a subsystem and wrote most of its code, within a system designed by others. Professional test pilots gave good feedback.</p>
         <p>I am not authorised to show pictures of this work.</p>
       </div>
       <div>
